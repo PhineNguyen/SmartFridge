@@ -1,20 +1,15 @@
 package com.tienproject.smartfridge.entity;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
 
 @Entity
 @Table
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-
-public class Food {
+public class Categories {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false)
-    private String name;
-    private LocalDate expiryDate;
-    private Integer quantity;
-    private String imageUrl;
+    @Column(name = "category_id")
+    private int category_id;
+    @Column(name = "name_food", nullable = false)
+    private String nameFood;
 }
