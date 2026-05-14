@@ -1,0 +1,39 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# --- General / OS ---
+.DS_Store
+.env
+*.log
+
+# --- IDEs ---
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.settings/
+.classpath
+
+# --- Backend (Spring Boot / Maven / Java) ---
+**/target/
+**/bin/
+**/.mvn/wrapper/*.jar
+!**/src/main/resources/extracted/
+
+# --- Frontend (Flutter / Dart) ---
+**/build/
+**/.dart_tool/
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/ios/Pods/
+**/ios/.generated/
+**/android/.gradle/
+
+# --- Mobile Build Artifacts ---
+*.apk
+*.aab
+*.keystore
+*.jks
