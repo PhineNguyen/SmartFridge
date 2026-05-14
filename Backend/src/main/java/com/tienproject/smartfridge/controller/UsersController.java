@@ -1,7 +1,10 @@
 package com.tienproject.smartfridge.controller;
 
+import com.tienproject.smartfridge.dto.UserResponse;
 import com.tienproject.smartfridge.entity.Users;
-import com.tienproject.smartfridge.repository.UserRepository;
+import com.tienproject.smartfridge.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,18 +12,19 @@ import java.util.List;
 @RequestMapping("api/users")
 @CrossOrigin("*")
 public class UsersController {
-    private final UserRepository userRepository;
-
-    public UsersController (UserRepository userRepository){
-        this.userRepository = userRepository;
+    private final UserService userService;
+    public UsersController (UserService userService){
+        this.userService = userService;
     }
     @GetMapping
-    public List<Users> getAllUsers(){
-        return userRepository.findAll();
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
+        List<UserResponse> users = userService.getAllUsers();
+        return ResponseEntity.ok(users);
     }
 
     @PostMapping
-    public Users addUser(@RequestBody Users user){
-        return userRepository.save(user);
+    public ResponseEntity<UserResponse> addUser(@Valid @RequestBody Users user){
+        UserResponse savedUser = userService.saveUser(user);
+        return ResponseEntity.status(201).body(savedUser);
     }
 }

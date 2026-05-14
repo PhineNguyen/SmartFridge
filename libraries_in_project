@@ -1,0 +1,19 @@
+======SECURITY======
+org.springframework.context.annotation.Bean
+
+-> là một Annotation đánh dấu một phương thức tạo ra một Bean. Bean là một đối tượng Spring IoC Container quản lý, khởi tạo và tiêm (inject) vào các lớp khác khi cần
+
+org.springframework.context.annotation.Configuration
+
+-> Đánh dấu lớp này là một cấu hình. Spring sẽ đọc lớp này để thiết lập các cài đặt hệ thống ngay khi ứng dụng khởi chạy
+
+org.springframework.security.crypto.password.PasswordEncoder
+
+-> đây là một interface chung cho việc mã hóa mật khẩu. Việc sử dụng giúp code linh hoạt hơn.
+
+org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
+
+-> Là một công cụ mạnh mẽ dùng để má hóa mật khẩu bằng thuật toán BCrypt. Thuật toán này rất an toàn vì nó tự động thêm "salt" để chống lại các cuộc tấn công bằng bảng băm.
+
+
+@Configuration dùng để thông báo cho Spring biết trong đây có chứa các cài đặt quan trọng cho hệ thống

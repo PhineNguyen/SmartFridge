@@ -9,7 +9,7 @@ public class Categories {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "category_id")
-    private int category_id;
-    @Column(name = "name_food", nullable = false)
-    private String nameFood;
+    private Long categoryId;
+    @Column(name = "Category_name", nullable = false)
+    private String categoryName;
 }

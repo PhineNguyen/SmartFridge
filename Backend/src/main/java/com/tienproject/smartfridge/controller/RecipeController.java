@@ -9,7 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/recipes")
-@CrossOrigin("origin = *")//cho phép frontend gọi API mà không bị chặn
+@CrossOrigin(origins = "*")//cho phép frontend gọi API mà không bị chặn
 
 public class RecipeController {
     private final RecipeService recipeService;

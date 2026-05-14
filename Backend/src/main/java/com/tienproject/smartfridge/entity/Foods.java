@@ -19,6 +19,7 @@ public class Foods {
     private LocalDate expiryDate;
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
-    @Column(name = "imageUrl", nullable = false)
+    @Column(name = "imageUrl")
     private String imageUrl;
+
 }

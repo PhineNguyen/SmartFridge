@@ -1,8 +1,10 @@
 package com.tienproject.smartfridge.controller;
 
 import com.tienproject.smartfridge.entity.Foods;
-import com.tienproject.smartfridge.repository.FoodRepository;
+import com.tienproject.smartfridge.service.FoodService;
+
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
@@ -11,19 +13,22 @@ import java.util.List;
 @CrossOrigin("*")
 public class FoodController { // Nên sửa Controler -> Controller cho đúng chính tả
 
-    private final FoodRepository foodRepository;
+    private final FoodService foodService;
 
-    public FoodController(FoodRepository foodRepository) {
-        this.foodRepository = foodRepository;
+    public FoodController(FoodService foodService) {
+        this.foodService = foodService;
     }
 
     @GetMapping
-    public List<Foods> getAllFood() { // Đổi từ private sang public
-        return foodRepository.findAll();
+
+    public ResponseEntity<List<Foods>> getAllFood() { // Đổi từ private sang public
+        List<Foods> foods = foodService.getAllFoods();
+        return ResponseEntity.ok(foods);
     }
 
     @PostMapping
-    public Foods addFood(@RequestBody Foods food) { // Đổi từ private sang public
-        return foodRepository.save(food);
+    public ResponseEntity<Foods> addFood(@RequestBody Foods food) {
+        Foods savedFood = foodService.saveFood(food);
+        return ResponseEntity.status(201).body(savedFood);
     }
 }
